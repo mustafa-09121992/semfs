@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "semfs"
+version = "0.1.0"
+description = "Local-first semantic file system via FUSE and SQLite vector search — exposes dynamic virtual folders of symlinks ranked by meaning."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Mustafa"}]
+keywords = ["fuse", "filesystem", "semantic-search", "local-first", "sqlite", "embeddings", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Filesystems",
+]
+
+[project.optional-dependencies]
+fuse = ["fusepy>=3.0.1"]
+
+[project.scripts]
+semfs = "semfs.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["semfs*"]
+
+[tool.setuptools.package-data]
+semfs = ["static/*.html"]
